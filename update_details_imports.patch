@@ -1,0 +1,39 @@
+--- src/pages/MovieDetails.tsx
++++ src/pages/MovieDetails.tsx
+@@ -1,7 +1,7 @@
+ import React, { useState, useEffect } from 'react';
+ import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
+ import { motion, AnimatePresence } from 'motion/react';
+-import { Play, Download, Heart, ArrowRight, Star, Calendar, Globe, Shield, X, Clock, Film, Clapperboard, Database, Tv, Loader2 } from 'lucide-react';
++import { Play, Download, Heart, ArrowRight, Star, Calendar, Globe, Shield, X, Clock, Film, Clapperboard, Database, Tv, Loader2, MessageSquare, Send } from 'lucide-react';
+ import { useAppContext } from '../context/AppContext';
+ import CustomVideoPlayer from '../components/CustomVideoPlayer';
+ 
+@@ -21,6 +21,26 @@
+   const [isPlaying, setIsPlaying] = useState(false);
+   const [playingTrailer, setPlayingTrailer] = useState(false);
+   const [showDownloadModal, setShowDownloadModal] = useState(false);
++  const [showComments, setShowComments] = useState(false);
++  const [comments, setComments] = useState<{id: string, text: string, user: string, date: string}[]>([]);
++  const [newComment, setNewComment] = useState('');
++
++  useEffect(() => {
++    if (id) {
++      const savedComments = localStorage.getItem(`comments_${id}`);
++      if (savedComments) {
++        setComments(JSON.parse(savedComments));
++      }
++    }
++  }, [id]);
++
++  const handleAddComment = () => {
++    if (!newComment.trim() || !id) return;
++    const comment = { id: Date.now().toString(), text: newComment, user: 'مستخدم', date: new Date().toLocaleDateString('ar-EG') };
++    const updated = [comment, ...comments];
++    setComments(updated);
++    setNewComment('');
++    localStorage.setItem(`comments_${id}`, JSON.stringify(updated));
++  };
+ 
+   useEffect(() => {
+     window.scrollTo(0, 0);

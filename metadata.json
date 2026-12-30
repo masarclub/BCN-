@@ -1,0 +1,6 @@
+{
+  "name": "BCN+ MEDIA",
+  "description": "منصة بث أفلام، مسلسلات، أعمال كرتون للأطفال، برامج وثائقية وإسلامية متكاملة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,20 @@
+--- src/pages/MovieDetails.tsx
++++ src/pages/MovieDetails.tsx
+@@ -54,11 +54,9 @@
+       video.src = movie.video;
+       video.onloadedmetadata = () => {
+         const hours = Math.floor(video.duration / 3600);
+         const minutes = Math.floor((video.duration % 3600) / 60);
+-        if (hours > 0) {
+-          setDuration(`${hours} ساعة و ${minutes} دقيقة`);
+-        } else {
+-          setDuration(`${minutes} دقيقة`);
+-        }
++        const seconds = Math.floor(video.duration % 60);
++        if (hours > 0) {
++          setDuration(`${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`);
++        } else {
++          setDuration(`${minutes}:${seconds.toString().padStart(2, '0')}`);
++        }
+       };
+     }
